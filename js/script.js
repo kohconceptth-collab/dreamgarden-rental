@@ -50,6 +50,37 @@ function openVideo(){document.getElementById('videoModal').classList.add('open')
 function closeVideo(e){if(!e || e.target.id==='videoModal' || e.currentTarget===e.target){document.getElementById('videoModal').classList.remove('open');document.body.style.overflow=''}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePartner();closeVideo();}});
 
+const qrLightbox=document.getElementById('qrLightbox');
+const qrLightboxImage=document.getElementById('qrLightboxImage');
+const qrLightboxClose=document.getElementById('qrLightboxClose');
+let qrLightboxLastFocus=null;
+function openQrLightbox(trigger){
+  const source=trigger.tagName==='IMG'?trigger:trigger.querySelector('img');
+  if(!source)return;
+  qrLightboxLastFocus=trigger;
+  qrLightboxImage.src=source.src;
+  qrLightboxImage.alt=source.alt;
+  qrLightboxImage.classList.toggle('is-wifi',trigger.dataset.qrZoom==='wifi');
+  qrLightbox.classList.add('is-open');
+  qrLightbox.setAttribute('aria-hidden','false');
+  document.body.classList.add('qr-lightbox-open');
+  qrLightboxClose.focus();
+}
+function closeQrLightbox(){
+  if(!qrLightbox.classList.contains('is-open'))return;
+  qrLightbox.classList.remove('is-open');
+  qrLightbox.setAttribute('aria-hidden','true');
+  document.body.classList.remove('qr-lightbox-open');
+  qrLightboxLastFocus?.focus();
+}
+document.querySelectorAll('[data-qr-zoom]').forEach(trigger=>{
+  trigger.addEventListener('click',()=>openQrLightbox(trigger));
+  trigger.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openQrLightbox(trigger)}});
+});
+qrLightboxClose.addEventListener('click',closeQrLightbox);
+qrLightbox.addEventListener('click',event=>{if(event.target===qrLightbox)closeQrLightbox()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeQrLightbox()});
+
 const GALLERY_PHOTOS = [
   {src:'assets/images/gallery/gallery-01-pool-day.jpg',category:'Piscine',alt:'Piscine de Dream Garden Pool Villa en journée'},
   {src:'assets/images/gallery/gallery-02-pool-evening.jpg',category:'Piscine',alt:'Piscine et villa à la tombée du jour'},

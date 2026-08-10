@@ -21,9 +21,13 @@
 <meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
 <meta content="#071f2d" name="theme-color"/>
 <meta content="Dream Garden Pool Villa" name="application-name"/>
+<link href="https://villadreamgarden.kohconcept.com/" rel="canonical"/>
 <meta content="website" property="og:type"/>
+<meta content="https://villadreamgarden.kohconcept.com/" property="og:url"/>
 <meta content="Dream Garden Pool Villa Rawai, Phuket" property="og:title"/>
 <meta content="A modern 4-bedroom pool villa in Rawai with 5 bathrooms, a private saltwater pool and a complete multilingual guest guide." property="og:description"/>
+<meta content="https://villadreamgarden.kohconcept.com/assets/images/gallery/gallery-13-pool-blue-hour.jpg" property="og:image"/>
+<meta content="Dream Garden Pool Villa and private pool in Rawai, Phuket" property="og:image:alt"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="fr_FR" property="og:locale:alternate"/>
 <meta content="th_TH" property="og:locale:alternate"/>
@@ -32,16 +36,22 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Dream Garden Pool Villa Rawai, Phuket" name="twitter:title"/>
 <meta content="Modern 4-bedroom villa with 5 bathrooms and a private saltwater pool in Rawai, Phuket." name="twitter:description"/>
+<meta content="https://villadreamgarden.kohconcept.com/assets/images/gallery/gallery-13-pool-blue-hour.jpg" name="twitter:image"/>
+<meta content="Dream Garden Pool Villa and private pool in Rawai, Phuket" name="twitter:image:alt"/>
 <link href="assets/icons/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@500;600;700&amp;family=Allura&amp;display=swap" rel="stylesheet"/>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
-<link href="css/style.css?v=20260809-1" rel="stylesheet"/>
+<link href="css/style.css?v=20260810-3" rel="stylesheet"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
+  "@id": "https://villadreamgarden.kohconcept.com/#villa",
+  "url": "https://villadreamgarden.kohconcept.com/",
+  "image": "https://villadreamgarden.kohconcept.com/assets/images/gallery/gallery-13-pool-blue-hour.jpg",
+  "inLanguage": ["en", "fr", "th", "ru", "zh-CN"],
   "name": "Dream Garden Pool Villa",
   "description": "Modern four-bedroom pool villa in Rawai, Phuket with five bathrooms, a private saltwater pool, smart-home features and covered parking.",
   "address": {
@@ -122,7 +132,7 @@
 <article class="card quick quick-info quick-info--address">
 <h3><i class="fa-solid fa-location-dot"></i>Villa address</h3>
 <address class="quick-info__address">34/109 Soi Kokyang, Moo 7<br/>Rawai, Mueang, Phuket 83130</address>
-<div class="quick-info__footer"><div class="quick-info__qr"><img alt="Google Maps QR code" class="qr" src="assets/images/qr-villa-address.png"/><span>Scan location</span></div><a class="badge quick-info__action" href="https://maps.app.goo.gl/8wKcLu4V3mgCbmuBA" rel="noopener" target="_blank"><i class="fa-solid fa-map-location-dot"></i> View on maps</a></div>
+<div class="quick-info__footer"><div class="quick-info__qr"><img alt="Google Maps QR code" aria-label="Enlarge Google Maps QR code" class="qr qr-zoom-trigger" data-qr-zoom="map" role="button" src="assets/images/qr-villa-address.png" tabindex="0"/><span>Scan location</span></div><a class="badge quick-info__action" href="https://maps.app.goo.gl/8wKcLu4V3mgCbmuBA" rel="noopener" target="_blank"><i class="fa-solid fa-map-location-dot"></i> View on maps</a></div>
 </article>
 <article class="card quick quick-info quick-info--stay">
 <h3><i class="fa-regular fa-calendar-check"></i>Check-in &amp; check-out</h3>
@@ -138,7 +148,7 @@
 <div><i class="fa-solid fa-signal"></i><span><small>Network</small><b>dream garden</b></span></div>
 <div data-nosnippet><i class="fa-solid fa-key"></i><span><small>Password</small><b>dg871299</b></span></div>
 </div>
-<div class="quick-info__qr quick-info__qr--wifi" data-nosnippet><span class="qr-frame"><img alt="Dream Garden Wi-Fi connection QR code" decoding="async" src="assets/images/wifi-dream-garden-qr.jpg"/></span><span>Scan to connect</span></div>
+<div class="quick-info__qr quick-info__qr--wifi" data-nosnippet><span aria-label="Enlarge Wi-Fi QR code" class="qr-frame qr-zoom-trigger" data-qr-zoom="wifi" role="button" tabindex="0"><img alt="Dream Garden Wi-Fi connection QR code" decoding="async" src="assets/images/wifi-dream-garden-qr.jpg"/></span><span>Scan to connect</span></div>
 </div>
 </article>
 <article class="card quick weather-station" aria-labelledby="weatherTitle">
@@ -334,6 +344,10 @@
 </section>
 </main>
 <footer><div class="container"><div><b>DREAM GARDEN</b> · POOL VILLA</div><div class="script">We wish you a wonderful stay!</div></div></footer>
+<div class="qr-lightbox" id="qrLightbox" role="dialog" aria-modal="true" aria-label="QR code" aria-hidden="true">
+<button class="qr-lightbox__close" id="qrLightboxClose" type="button" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+<div class="qr-lightbox__image-frame"><img id="qrLightboxImage" alt=""/></div>
+</div>
 <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Galerie photos" aria-hidden="true">
 <div class="gallery-lightbox__top"><span class="gallery-lightbox__counter" id="galleryCounter">1 / 20</span><button class="gallery-lightbox__close" id="galleryClose" type="button" aria-label="Fermer la galerie"><i class="fa-solid fa-xmark"></i></button></div>
 <button class="gallery-lightbox__nav gallery-lightbox__nav--prev" id="galleryPrev" type="button" aria-label="Photo précédente"><i class="fa-solid fa-chevron-left"></i></button>
@@ -370,6 +384,6 @@
 </div>
 </div>
 <script src="js/translations.js?v=20260809-2"></script>
-<script src="js/script.js?v=20260807-4"></script>
+<script src="js/script.js?v=20260810-1"></script>
 </body>
 </html>
