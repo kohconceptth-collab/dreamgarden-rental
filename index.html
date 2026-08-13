@@ -3,17 +3,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport" id="viewportMeta"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 (()=>{
-  const ua=navigator.userAgent||'';
-  const tvBrowser=/SmartTV|SMART-TV|Tizen|Web0S|WebOS|NetCast|HbbTV|BRAVIA|Viera|AFTB|AFTM|AFTS|AFTT|AFTMM|TV Safari|GoogleTV|AppleTV|Roku|CrKey/i.test(ua);
-  const physicalWidth=Math.max(screen.width||0,screen.height||0)*(window.devicePixelRatio||1);
-  const nonTouchLargeDisplay=navigator.maxTouchPoints===0&&matchMedia('(pointer:coarse)').matches&&physicalWidth>=1280;
-  if(tvBrowser||nonTouchLargeDisplay){
-    document.getElementById('viewportMeta').content='width=1280, initial-scale=1';
-    document.documentElement.classList.add('desktop-display');
+  let desktopScale=1;
+
+  function updateDesktopScale(){
+    const physicalWidth=window.innerWidth;
+    const scale=
+      physicalWidth>=960&&physicalWidth<1180
+        ? .8+((physicalWidth-960)/220)*.2
+        : 1;
+
+    desktopScale=scale;
+    document.documentElement.style.zoom=String(desktopScale);
+    document.documentElement.style.width='100%';
   }
+
+  updateDesktopScale();
+  window.addEventListener('resize',updateDesktopScale,{passive:true});
 })();
 </script>
 <title>Dream Garden Pool Villa Rawai, Phuket | 4-Bedroom Villa</title>
